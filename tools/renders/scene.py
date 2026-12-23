@@ -303,11 +303,16 @@ def fit(o,d,vs,fw,fh,zoom=1,cy=.5):
         t=t+m@Vector((((x0+x1)/2-.5)*W,((y0+y1)/2-cy)*H,0))
     if zoom!=1: o.location=t+d*dist/zoom
     return t,dist
+# Close-ups that need their own framing: (azimuth, elevation, zoom, aim point)
+CLOSE=dict(headphones=(-38,9,2.15,(.62,0,.78)))
 def product(model,hexc,out,size=(960,1200),samples=48,detail=False):
     reset(); studio(size,samples); MODELS[model](hexc); bpy.context.view_layer.update()
     vs=allverts(); az,el=VIEW[model]
     S=max(max(v[i] for v in vs)-min(v[i] for v in vs) for i in range(3))
     light((-2.6*S,-1.6*S,3.2*S),(0,0,.4*S),2.2*S,95*S*S,(1,.98,.96)); light((3.2*S,-1.8*S,1.6*S),(0,0,.4*S),2.6*S,22*S*S,(.97,.985,1)); light((.5*S,2.2*S,2.8*S),(0,0,.5*S),1.6*S,34*S*S)
     if detail: az+=34 if az<=0 else -40; el+=14
-    o,d=camera(az,el); fit(o,d,vs,.78,.62,1.75 if detail else 1,.48)
+    zoom=1.75 if detail else 1; close=CLOSE.get(model) if detail else None
+    if close: az,el,zoom,aim=close
+    o,d=camera(az,el); t,dist=fit(o,d,vs,.78,.62,zoom,.48)
+    if close: o.location=Vector(aim)+d*dist/zoom
     s=bpy.context.scene; s.render.image_settings.file_format='PNG'; s.render.filepath=out; bpy.ops.render.render(write_still=True)
