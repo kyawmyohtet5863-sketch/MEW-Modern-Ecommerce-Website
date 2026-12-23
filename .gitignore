@@ -8,3 +8,5 @@ next-env.d.ts
 .vercel
 .DS_Store
 __pycache__/
+test-results/
+playwright-report/

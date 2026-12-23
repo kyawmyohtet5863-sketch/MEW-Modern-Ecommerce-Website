@@ -26,6 +26,7 @@ npm run dev        # http://localhost:3000
 | Command | What it does |
 | --- | --- |
 | `npm test` | Tests the catalog, cart, pricing and checkout rules |
+| `npm run test:e2e` | Shops through the site in Chrome at desktop and phone sizes, with accessibility checks |
 | `npm run typecheck` | Checks types |
 | `npm run build` | Makes a production build |
 
