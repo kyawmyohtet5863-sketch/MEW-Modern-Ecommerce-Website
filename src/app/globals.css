@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #000000;
+  --color-quiet: #565b59;
+  --color-line: #d5d9d7;
+  --color-mist: #e9ebea;
+  --color-pine: #14523f;
+  --color-pine-deep: #0c3a2c;
+  --color-tomato: #b92e19;
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-base text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, summary, select, label { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-pine); outline-offset: 3px; }
+  dialog::backdrop { background: rgb(0 0 0 / 0.4); }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-[1440px] px-5 md:px-10; }
+@utility title { @apply text-3xl font-semibold tracking-[-0.025em] md:text-[2.75rem] md:leading-[1.05]; }
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center rounded-full bg-pine px-7 font-semibold text-white transition-colors hover:bg-pine-deep disabled:bg-mist disabled:text-quiet;
+}
+@utility btn-line {
+  @apply inline-flex min-h-12 items-center justify-center rounded-full border border-ink px-7 font-semibold transition-colors hover:bg-ink hover:text-white;
+}
+@utility link { @apply underline decoration-line decoration-2 underline-offset-4 hover:decoration-pine; }
+@utility field { @apply min-h-12 w-full rounded-md border border-quiet bg-white px-4 text-base; }
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open].drawer { animation: drawer 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes drawer { from { transform: translateX(100%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; }
+}
