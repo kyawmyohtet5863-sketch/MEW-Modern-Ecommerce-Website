@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProductCard } from "@/components/product-card";
+import { RecentlyViewed } from "@/components/recently-viewed";
 import { ProductView, ProductViewFromUrl } from "@/components/product-view";
 import { categoryName, getProduct, imageFor, products, related } from "@/lib/catalog";
 
@@ -36,6 +37,7 @@ export default async function ProductPage({ params }: Props) {
           {related(p).map((x) => <ProductCard key={x.slug} product={x} />)}
         </div>
       </section>
+      <RecentlyViewed current={p.slug} />
     </div>
   );
 }

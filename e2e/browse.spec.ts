@@ -37,3 +37,13 @@ test("an unknown product is a real 404", async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("We can't find that page");
 });
+
+test("product pages remember what you looked at", async ({ page }) => {
+  const recent = page.getByRole("region", { name: "Recently viewed" });
+  await page.goto("/product/yoga-mat");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Yoga mat");
+  await expect(recent).toHaveCount(0);
+  await page.goto("/product/everyday-mug");
+  await expect(recent.getByRole("article")).toHaveCount(1);
+  await expect(recent).toContainText("Yoga mat");
+});

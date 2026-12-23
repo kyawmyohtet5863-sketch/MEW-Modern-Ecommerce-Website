@@ -9,6 +9,7 @@ MEW is a demo online store that sells nearly everything: lamps, kettles, headpho
 - **Home:** a group photo where every object links to its product
 - **Shop:** search, category, price, color and stock filters, and sorting. Every view has its own URL.
 - **Product:** color choices with matching photos, stock limits and sold-out states
+- **Recently viewed:** product pages remember the last few you opened, in the browser only
 - **Cart:** a side drawer and a full page. The cart is saved in the browser and stays in step across tabs.
 - **Checkout:** a checked form, two delivery speeds and an order confirmation
 
